@@ -203,7 +203,7 @@ function render(): void {
     empty.textContent =
       tasks.length === 0
         ? "Belum ada tugas. Isi formulir di samping untuk menambahkan tugas pertamamu."
-        : "Tidak ada tugas dengan status ini.";
+        : `Tidak ada tugas berstatus "${filter}".`
     listEl.replaceChildren(empty);
   } else {
     listEl.replaceChildren(...sorted.map((t) => renderItem(t, today)));

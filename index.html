@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Daftar Tugas Kuliah</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;700;800&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <div class="wrap">
+      <div id="app"></div>
+
+      <section class="penjelasan" aria-labelledby="penjelasan-judul">
+        <h2 id="penjelasan-judul">Tentang proyek ini</h2>
+        <p class="lead">
+          Aplikasi ini dibangun dengan TypeScript dan Vite, dikelola dengan Git
+          dan npm, lalu diunggah ke website pribadi.
+        </p>
+
+        <ol class="pipeline" aria-label="Alur dari kode ke website">
+          <li><strong>Kode TypeScript</strong><span>src/*.ts</span></li>
+          <li><strong>tsc</strong><span>memeriksa tipe</span></li>
+          <li><strong>esbuild</strong><span>transpile ke JavaScript</span></li>
+          <li><strong>Rollup</strong><span>bundling</span></li>
+          <li><strong>dist/</strong><span>diunggah ke website</span></li>
+        </ol>
+
+        <div class="cards">
+          <article>
+            <h3>Git dan GitHub</h3>
+            <p>
+              Git mencatat riwayat perubahan lewat commit. Setiap fitur dikerjakan
+              di branch terpisah, digabung ke <code>main</code> dengan merge,
+              dan merge conflict diselesaikan secara manual. Kode diunggah ke
+              GitHub dengan push, diambil dengan pull, dan ditinjau lewat Pull
+              Request. File <code>.gitignore</code> mencegah
+              <code>node_modules</code>, <code>dist</code>, dan <code>.env</code>
+              ikut terunggah.
+            </p>
+          </article>
+
+          <article>
+            <h3>npm</h3>
+            <p>
+              npm mengelola paket proyek. Daftar paket dan perintah ada di
+              <code>package.json</code>. Paket yang dibutuhkan saat aplikasi
+              berjalan masuk <code>dependencies</code>, sedangkan alat bantu
+              seperti TypeScript dan Vite masuk <code>devDependencies</code>.
+              Versi memakai semantic versioning (MAJOR.MINOR.PATCH); tanda
+              <code>^</code> mengizinkan pembaruan minor dan patch saja.
+              Perintah yang dipakai: <code>npm run dev</code>,
+              <code>npm run build</code>, dan <code>npm run preview</code>.
+            </p>
+          </article>
+
+          <article>
+            <h3>TypeScript</h3>
+            <p>
+              TypeScript menambahkan tipe data pada JavaScript sehingga
+              kesalahan ketahuan sebelum aplikasi dijalankan. Di kode ini ada
+              primitive types (<code>string</code>, <code>number</code>), array
+              (<code>Task[]</code>), interface (<code>Task</code>), type alias
+              dan union type (<code>TaskStatus</code>), serta generics
+              (<code>loadFromStorage&lt;T&gt;</code>).
+            </p>
+          </article>
+
+          <article>
+            <h3>Vite</h3>
+            <p>
+              Vite adalah alat pengembangan dan build. Saat
+              <code>npm run dev</code>, Vite menjalankan server lokal yang
+              langsung memperbarui halaman ketika kode berubah. Saat
+              <code>npm run build</code>, Vite menghasilkan HTML, CSS, dan
+              JavaScript yang sudah dioptimalkan di folder <code>dist</code>,
+              dan folder itulah yang diunggah.
+            </p>
+          </article>
+
+          <article>
+            <h3>Environment variables</h3>
+            <p>
+              Konfigurasi disimpan di <code>.env</code>, misalnya nama dan
+              versi aplikasi yang tampil di halaman ini, dan dibaca lewat
+              <code>import.meta.env</code>. File <code>.env.example</code>
+              menjadi contoh yang aman diunggah, sedangkan <code>.env</code>
+              asli tidak masuk GitHub. Variabel <code>VITE_*</code> tertanam di
+              hasil build dan bisa dilihat siapa pun, jadi password dan API key
+              tidak boleh disimpan di sini.
+            </p>
+          </article>
+
+          <article>
+            <h3>Compiler, transpiler, bundler</h3>
+            <p>
+              <strong>Compiler</strong> menerjemahkan kode dari satu bentuk ke
+              bentuk lain. <strong>Transpiler</strong> adalah compiler yang
+              menerjemahkan antar bahasa yang levelnya setara, seperti
+              TypeScript ke JavaScript. <strong>Bundler</strong> menggabungkan
+              banyak file dan modul menjadi sedikit file yang efisien dimuat
+              browser. Di proyek ini <code>tsc</code> memeriksa tipe, esbuild
+              mentranspile TypeScript, dan Rollup menggabungkan hasilnya.
+            </p>
+          </article>
+        </div>
+      </section>
+
+    </div>
+
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
